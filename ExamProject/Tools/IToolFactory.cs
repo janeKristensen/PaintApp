@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ExamProject
+namespace ExamProject.Tools
 {
     // Factory pattern to create selected tool
     // All factories implement the IToolFactory interface
@@ -32,5 +32,20 @@ namespace ExamProject
     internal class EraserCircleFactory : IToolFactory
     {
         public Tool CreateTool() { return new EraserCircle(); }
+    }
+
+    internal class RectangleToolFactory : IToolFactory
+    {
+        public Tool CreateTool() { return new RectangleTool(); }
+    }
+
+    internal class CircleToolFactory : IToolFactory
+    {
+        public Tool CreateTool() { return new CircleTool(); }
+    }
+
+    internal class SelectToolFactory : IToolFactory
+    {
+        public Tool CreateTool() { return new SelectTool(); }
     }
 }

@@ -1,4 +1,5 @@
-﻿using SFML.Graphics;
+﻿using ExamProject.Tools;
+using SFML.Graphics;
 using SFML.System;
 using SFML.Window;
 using System;
@@ -52,12 +53,12 @@ namespace ExamProject
     {
         public CanvasScene(RectangleShape canvas) 
         { 
-            control_ = new Control(factory_.CreateTool());
+            control_ = new Controller(factory_.CreateTool());
             canvasShape_ = canvas;
         }
 
         protected IToolFactory factory_ = new BrushFactory();
-        protected Control control_;
+        protected Controller control_;
         private RectangleShape canvasShape_;
         private bool drawActive_ = false;
 
@@ -77,7 +78,7 @@ namespace ExamProject
         public override void Draw(RenderWindow window) 
         { 
             base.Draw(window);
-            control_.DrawToCanvas(window);
+            control_.DrawToCanvas(window);    
         }
 
         public override void HandleMouseMove(Vector2i mousePosition)
@@ -98,11 +99,13 @@ namespace ExamProject
         {
             if (button == Mouse.Button.Left)
             {
+                var mousePos = Mouse.GetPosition(window);
+ 
                 foreach (IElement element in uiElements_)
                 {
                     if(element is Button btn)
                     {
-                        if (btn.GetShape().GetGlobalBounds().Contains(Mouse.GetPosition(window)))
+                        if (btn.GetShape().GetGlobalBounds().Contains(mousePos))
                         {
                             // Command pattern to handle clicks
                             btn.OnClick();
@@ -120,25 +123,38 @@ namespace ExamProject
         public override void HandleKeyPressed(Keyboard.Key key) 
         {
             switch(key){
-                case Keyboard.Key.B:
-                    new SelectBrush(this).Execute();
+                case Keyboard.Key.A:
+                    new SelectEraserCircle(this).Execute();
                     break;
 
-                case Keyboard.Key.P:
-                    new SelectPencil(this).Execute();
+                case Keyboard.Key.B:
+                    new SelectBrush(this).Execute();
                     break;
 
                 case Keyboard.Key.E:
                     new SelectEraserRect(this).Execute();
                     break;
 
-                case Keyboard.Key.A:
-                    new SelectEraserCircle(this).Execute();
+                case Keyboard.Key.P:
+                    new SelectPencil(this).Execute();
+                    break;
+
+                case Keyboard.Key.Q:
+                    new SelectRectTool(this).Execute();
+                    break;
+
+                case Keyboard.Key.S:
+                    new SelectSelectTool(this).Execute();
+                    break;
+
+                case Keyboard.Key.W:
+                    new SelectCircleTool(this).Execute();
                     break;
 
                 case Keyboard.Key.Z:
                     control_.Undo();
                     break;
+
                 case Keyboard.Key.Y:
                     control_.Redo();
                     break;
