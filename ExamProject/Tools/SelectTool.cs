@@ -7,6 +7,13 @@ using System.Drawing.Imaging;
 
 namespace ExamProject.Tools
 {
+    internal enum DrawState
+    {
+        DRAWING,
+        SELECTING,
+        SELECTED
+    }
+
     internal class SelectTool : Tool
     {
         private SelectTool() { }
