@@ -13,21 +13,31 @@ namespace ExamProject.Tools
     // Create a circle by dragging
     internal class CircleTool : Tool
     {
-        public CircleTool() { }
+        private CircleTool() { }
 
         private CircleShape? circle_;
         private Vector2f origin_ = new Vector2f(0, 0);
+        private static CircleTool instance_;
 
+        public static Tool GetInstance()
+        {
+            if (instance_ == null)
+            {
+                instance_ = new CircleTool();
+            }
+            return instance_;
+        }
 
         public override void InitializeTool(float size, SFML.Graphics.Color color)
         {
             circle_ = new CircleShape();
             circle_.FillColor = color;
+
         }
 
         public override void SetSize(float size){}
 
-        public override Shape Draw(RenderWindow window)
+        public override void Draw(RenderWindow window)
         {
             Vector2f position = (Vector2f)Mouse.GetPosition(window);
             if (origin_ == (0, 0))
@@ -37,7 +47,7 @@ namespace ExamProject.Tools
 
             circle_.Radius = position.X - origin_.X;
             circle_.Position = origin_;
-            return circle_;
+            drawings_.AddLast(circle_);
         }
     }
 }

@@ -8,18 +8,25 @@ namespace ExamProject.Tools
     // Rectangular eraser tool draws rectangular shape always in canvas color
     internal class EraserRect : Tool
     {
-        public EraserRect() { }
-
+        private EraserRect() { }
 
         private Vector2f size_ = new Vector2f(10, 10);
         private SFML.Graphics.Color color_ = GlobalConstants.CANVAS_COLOR;
+        private static EraserRect instance_;
 
+        public static Tool GetInstance()
+        {
+            if (instance_ == null)
+            {
+                instance_ = new EraserRect();
+            }
+            return instance_;
+        }
 
         public override void InitializeTool(float size, SFML.Graphics.Color color)
         {
             SetSize(size);
         }
-
 
         public override void SetSize(float size)
         {
@@ -30,14 +37,13 @@ namespace ExamProject.Tools
             size_.Y = size;
         }
 
-
-        public override Shape Draw(RenderWindow window)
+        public override void Draw(RenderWindow window)
         {
             Vector2f position = (Vector2f)Mouse.GetPosition(window);
             RectangleShape rectangle = new RectangleShape(size_);
             rectangle.FillColor = color_;
             rectangle.Position = position;
-            return rectangle;
+            drawings_.AddLast(rectangle);
         }
     }
 
@@ -45,10 +51,20 @@ namespace ExamProject.Tools
     // Circular eraser tool draws circular shape always in canvas color
     internal class EraserCircle : Tool
     {
-        public EraserCircle() { }
+        private EraserCircle() { }
 
         private float radius_ = 10f;
         private SFML.Graphics.Color color_ = GlobalConstants.CANVAS_COLOR;
+        private static EraserCircle instance_;
+
+        public static Tool GetInstance()
+        {
+            if (instance_ == null)
+            {
+                instance_ = new EraserCircle();
+            }
+            return instance_;
+        }
 
         public override void InitializeTool(float size, SFML.Graphics.Color color)
         {
@@ -62,13 +78,13 @@ namespace ExamProject.Tools
             radius_ = size;
         }
 
-        public override Shape Draw(RenderWindow window)
+        public override void Draw(RenderWindow window)
         {
             Vector2f position = (Vector2f)Mouse.GetPosition(window);
             CircleShape circle = new CircleShape(radius_);
             circle.FillColor = color_;
             circle.Position = position;
-            return circle;
+            drawings_.AddLast(circle);  
         }
     }
 }

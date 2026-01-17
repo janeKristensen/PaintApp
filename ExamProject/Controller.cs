@@ -19,10 +19,8 @@ namespace ExamProject
         private ITool tool_;
         private LinkedList<Shape> shapes_ = new LinkedList<Shape>();
         private LinkedList<Shape> undos_ = new LinkedList<Shape>();
-        private Shape? selection_ = null; 
         private float elapsedTime_ = 0f;
-        private bool isDrawing_ = false;
-        private bool selectionActive_ = false;
+
 
         public float ToolSize{ get; private set; }
         public SFML.Graphics.Color ToolColor{ get; set; }
@@ -48,65 +46,28 @@ namespace ExamProject
 
         public void Update(float dt, RenderWindow window)
         {
+            elapsedTime_ += dt;
+
             if (Mouse.IsButtonPressed(Mouse.Button.Left))
             {
-                // Cap the number of objects drawn
-                elapsedTime_ += dt;
-                if (elapsedTime_ > 0.005f)
+                if(elapsedTime_ > 0.05f)
                 {
-                    elapsedTime_ = 0f;
-
-                    if (!isDrawing_)
-                    {
-                        if (selection_ != null)
-                        {
-                            selection_.Position = (Vector2f)Mouse.GetPosition(window);
-                            selectionActive_ = true;
-                        }
-                        else
-                        {
-                            isDrawing_ = true;
-                            DrawToBuffer(window);
-                        }
-                    }
-                    else
-                    {
-                        DrawToBuffer(window);
-                    }
-                }
+                    tool_.Draw(window);
+                }      
             }
-            else
-            {
-                if (isDrawing_)
-                {
-                    isDrawing_ = false;
-                }
-                else if (selectionActive_)
-                {
-                    if (selection_ != null)
-                    {
-                        shapes_.AddLast(selection_);
-                        selection_ = null; 
-                    }
-                    selectionActive_ = false;
-                }
-            }
-        }
-
-        public void DrawToBuffer(RenderWindow window) 
-        { 
-            if(tool_ is SelectTool)
-            {
-                selection_ = tool_.Draw(window);
-            }
-            else
-            {
-                shapes_.AddLast(tool_.Draw(window));
-            } 
         }
 
         public void DrawToCanvas(RenderWindow window)
         {
+            var newShapes = tool_.Render();
+            if (newShapes != null && newShapes.Count() > 0)
+            {
+                for (LinkedListNode<Shape> node = newShapes.First; node != null; node = node.Next)
+                {
+                    newShapes.Remove(node);
+                    shapes_.AddLast(node);
+                }
+            }
             if (shapes_.Count > 0)
             {
                 for (LinkedListNode<Shape> node = shapes_.First; node != null; node = node.Next)
@@ -114,16 +75,8 @@ namespace ExamProject
                     window.Draw(node.Value);
                 }
             }
-            if (selection_ != null)
-            {
-                window.Draw(selection_);
-            }
         }
 
-        public Shape GetSelection()
-        {
-            return selection_;
-        }
 
         public void Undo()
         {

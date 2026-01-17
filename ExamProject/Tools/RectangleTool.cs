@@ -12,13 +12,23 @@ namespace ExamProject.Tools
     // Create a regtangle by dragging
     internal class RectangleTool : Tool
     {
-        public RectangleTool() { }
+        private RectangleTool() { }
 
         private RectangleShape? rectangle_;
         private Vector2f size_ = new Vector2f(0, 0);
         private Vector2f origin_ = new Vector2f(0, 0);
+        private static RectangleTool instance_;
 
-       
+        public static Tool GetInstance()
+        {
+            if (instance_ == null)
+            {
+                instance_ = new RectangleTool();
+            }
+            return instance_;
+        }
+
+
         public override void InitializeTool(float size, SFML.Graphics.Color color)
         {
             rectangle_ = new RectangleShape();
@@ -27,7 +37,7 @@ namespace ExamProject.Tools
 
         public override void SetSize(float size){}
 
-        public override Shape Draw(RenderWindow window)
+        public override void Draw(RenderWindow window)
         {
             Vector2f position = (Vector2f)Mouse.GetPosition(window);
 
@@ -39,7 +49,7 @@ namespace ExamProject.Tools
             Vector2f size = position - origin_;
             rectangle_.Size = size;
             rectangle_.Position = origin_;
-            return rectangle_;   
+            drawings_.AddLast(rectangle_);   
         }
     }
 }

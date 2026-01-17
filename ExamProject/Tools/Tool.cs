@@ -11,7 +11,9 @@ namespace ExamProject.Tools
     {
         public void InitializeTool(float size, SFML.Graphics.Color color);
         public void SetSize(float size);
-        public Shape Draw(RenderWindow window);
+        public void LeftClickRelease();
+        public void Draw(RenderWindow window);
+        public LinkedList<Shape> Render();
 
     }
 
@@ -20,8 +22,12 @@ namespace ExamProject.Tools
     {
         public Tool() { }
 
+        protected LinkedList<Shape> drawings_ = new LinkedList<Shape>();
+     
         public abstract void InitializeTool(float size, SFML.Graphics.Color color);
-        public abstract void SetSize(float size);
-        public abstract Shape Draw(RenderWindow window);
+        public virtual void SetSize(float size) { }
+        public virtual void LeftClickRelease() { }
+        public virtual void Draw(RenderWindow window) { }
+        public virtual LinkedList<Shape> Render() {  return drawings_; }
     }
 }

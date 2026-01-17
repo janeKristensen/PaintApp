@@ -12,10 +12,20 @@ namespace ExamProject.Tools
     // Paint brush tool draws in a circular shape
     internal class Brush : Tool
     {
-        public Brush() { }
+        private Brush() { }
 
         private float radius_ = 10f;
         private SFML.Graphics.Color color_ = SFML.Graphics.Color.Black;
+        private static Brush instance_;
+
+        public static Tool GetInstance()
+        {
+            if (instance_ == null)
+            {
+                instance_ = new Brush();
+            }
+            return instance_;
+        }
 
         public override void InitializeTool(float size, SFML.Graphics.Color color)
         {
@@ -29,13 +39,13 @@ namespace ExamProject.Tools
             radius_ = size;
         }
 
-        public override Shape Draw(RenderWindow window)
+        public override void Draw(RenderWindow window)
         {
             Vector2f position = (Vector2f)Mouse.GetPosition(window);
             CircleShape circle = new CircleShape(radius_);
             circle.FillColor = color_;
             circle.Position = position;
-            return circle;
+            drawings_.AddLast(circle);
         }
     }
 }

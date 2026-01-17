@@ -12,10 +12,20 @@ namespace ExamProject.Tools
     // Pencil tool draws in a square shape
     internal class Pencil : Tool
     {
-        public Pencil() { }
+        private Pencil() { }
 
         private Vector2f size_ = new Vector2f(10, 10);
         private SFML.Graphics.Color color_ = SFML.Graphics.Color.Black;
+        private static Pencil instance_;
+
+        public static Tool GetInstance()
+        {
+            if (instance_ == null)
+            {
+                instance_ = new Pencil();
+            }
+            return instance_;
+        }
 
         public override void InitializeTool(float size, SFML.Graphics.Color color)
         {
@@ -31,13 +41,13 @@ namespace ExamProject.Tools
             size_.Y = size;
         }
 
-        public override Shape Draw(RenderWindow window)
+        public override void Draw(RenderWindow window)
         {
             Vector2f position = (Vector2f)Mouse.GetPosition(window);
             RectangleShape rectangle = new RectangleShape(size_);
             rectangle.FillColor = color_;
             rectangle.Position = position;
-            return rectangle;
+            drawings_.AddLast(rectangle);
         }
     }
 }

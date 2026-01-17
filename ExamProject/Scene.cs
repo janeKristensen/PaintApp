@@ -109,9 +109,12 @@ namespace ExamProject
                         {
                             // Command pattern to handle clicks
                             btn.OnClick();
+                            return;
                         }
                     }
                 }
+
+                control_.GetTool().LeftClickRelease();
             }
         }
 
