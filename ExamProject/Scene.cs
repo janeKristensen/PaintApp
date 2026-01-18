@@ -1,4 +1,5 @@
-﻿using SFML.Graphics;
+﻿using ExamProject.Tools;
+using SFML.Graphics;
 using SFML.System;
 using SFML.Window;
 using System;
@@ -52,18 +53,24 @@ namespace ExamProject
     {
         public CanvasScene(RectangleShape canvas) 
         { 
-            control_ = new Control(factory_.CreateTool());
+            control_ = new Controller(factory_.CreateTool());
             canvasShape_ = canvas;
         }
 
         protected IToolFactory factory_ = new BrushFactory();
-        protected Control control_;
+        protected Controller control_;
         private RectangleShape canvasShape_;
         private bool drawActive_ = false;
 
         public override void Initialize()
         {
-            uiElements_.Add(new Button(new SelectPencil(this), (100,100), (1800,200), SFML.Graphics.Color.Cyan));
+            uiElements_.Add(new Button(new SelectPencil(this), (50,50), (1775,200), SFML.Graphics.Color.Cyan));
+            uiElements_.Add(new Button(new SelectBrush(this), (50, 50), (1775, 300), SFML.Graphics.Color.Cyan));
+            uiElements_.Add(new Button(new SelectRectTool(this), (50, 50), (1775, 400), SFML.Graphics.Color.Cyan));
+            uiElements_.Add(new Button(new SelectCircleTool(this), (50, 50), (1850, 400), SFML.Graphics.Color.Cyan));
+            uiElements_.Add(new Button(new SelectEraserCircle(this), (50, 50), (1775, 500), SFML.Graphics.Color.Cyan));
+            uiElements_.Add(new Button(new SelectEraserRect(this), (50, 50), (1850, 500), SFML.Graphics.Color.Cyan));
+            uiElements_.Add(new Button(new SelectSelectTool(this), (50, 50), (1775, 600), SFML.Graphics.Color.Cyan));
         }
 
         public override void Update(float dt, RenderWindow window) 
@@ -77,7 +84,7 @@ namespace ExamProject
         public override void Draw(RenderWindow window) 
         { 
             base.Draw(window);
-            control_.DrawToCanvas(window);
+            control_.DrawToCanvas(window);    
         }
 
         public override void HandleMouseMove(Vector2i mousePosition)
@@ -98,17 +105,22 @@ namespace ExamProject
         {
             if (button == Mouse.Button.Left)
             {
+                var mousePos = Mouse.GetPosition(window);
+ 
                 foreach (IElement element in uiElements_)
                 {
                     if(element is Button btn)
                     {
-                        if (btn.GetShape().GetGlobalBounds().Contains(Mouse.GetPosition(window)))
+                        if (btn.GetShape().GetGlobalBounds().Contains(mousePos))
                         {
                             // Command pattern to handle clicks
                             btn.OnClick();
+                            return;
                         }
                     }
                 }
+
+                control_.GetTool().LeftClickRelease();
             }
         }
 
@@ -120,25 +132,38 @@ namespace ExamProject
         public override void HandleKeyPressed(Keyboard.Key key) 
         {
             switch(key){
-                case Keyboard.Key.B:
-                    new SelectBrush(this).Execute();
+                case Keyboard.Key.A:
+                    new SelectEraserCircle(this).Execute();
                     break;
 
-                case Keyboard.Key.P:
-                    new SelectPencil(this).Execute();
+                case Keyboard.Key.B:
+                    new SelectBrush(this).Execute();
                     break;
 
                 case Keyboard.Key.E:
                     new SelectEraserRect(this).Execute();
                     break;
 
-                case Keyboard.Key.A:
-                    new SelectEraserCircle(this).Execute();
+                case Keyboard.Key.P:
+                    new SelectPencil(this).Execute();
+                    break;
+
+                case Keyboard.Key.Q:
+                    new SelectRectTool(this).Execute();
+                    break;
+
+                case Keyboard.Key.S:
+                    new SelectSelectTool(this).Execute();
+                    break;
+
+                case Keyboard.Key.W:
+                    new SelectCircleTool(this).Execute();
                     break;
 
                 case Keyboard.Key.Z:
                     control_.Undo();
                     break;
+
                 case Keyboard.Key.Y:
                     control_.Redo();
                     break;

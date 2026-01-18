@@ -19,7 +19,7 @@ namespace ExamProject
         public override void Execute()
         {
             var scene = (CanvasScene)scene_;
-            scene.SetFactory(new BrushFactory());
+            scene.SetFactory(new Tools.BrushFactory());
         }
     }
 
@@ -29,7 +29,7 @@ namespace ExamProject
         public override void Execute()
         {
             var scene = (CanvasScene)scene_;
-            scene.SetFactory(new PencilFactory());
+            scene.SetFactory(new Tools.PencilFactory());
         }
     }
 
@@ -39,7 +39,7 @@ namespace ExamProject
         public override void Execute()
         {
             var scene = (CanvasScene)scene_;
-            scene.SetFactory(new EraserRectFactory());
+            scene.SetFactory(new Tools.EraserRectFactory());
         }
     }
 
@@ -49,7 +49,37 @@ namespace ExamProject
         public override void Execute()
         {
             var scene = (CanvasScene)scene_;
-            scene.SetFactory(new EraserCircleFactory());
+            scene.SetFactory(new Tools. EraserCircleFactory());
+        }
+    }
+
+    internal class SelectRectTool : Command
+    {
+        public SelectRectTool(CanvasScene scene) : base(scene) { }
+        public override void Execute()
+        {
+            var scene = (CanvasScene)scene_;
+            scene.SetFactory(new Tools.RectangleToolFactory());
+        }
+    }
+
+    internal class SelectCircleTool : Command
+    {
+        public SelectCircleTool(CanvasScene scene) : base(scene) { }
+        public override void Execute()
+        {
+            var scene = (CanvasScene)scene_;
+            scene.SetFactory(new Tools.CircleToolFactory());
+        }
+    }
+
+    internal class SelectSelectTool : Command
+    {
+        public SelectSelectTool(CanvasScene scene) : base(scene) { }
+        public override void Execute()
+        {
+            var scene = (CanvasScene)scene_;
+            scene.SetFactory(new Tools.SelectToolFactory());
         }
     }
 }
