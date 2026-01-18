@@ -18,6 +18,8 @@ namespace ExamProject.Tools
         private CircleShape? circle_;
         private Vector2f origin_ = new Vector2f(0, 0);
         private static CircleTool instance_;
+        DrawState state_ = DrawState.SELECTING;
+        private LinkedList<Shape?> selectShapes_ = new LinkedList<Shape?>();
 
         public static Tool GetInstance()
         {
@@ -30,12 +32,25 @@ namespace ExamProject.Tools
 
         public override void InitializeTool(float size, SFML.Graphics.Color color)
         {
+            state_ = DrawState.SELECTING;
+            drawings_.Clear();
+            selectShapes_.Clear();
+            origin_ = (0, 0);
             circle_ = new CircleShape();
             circle_.FillColor = color;
-
         }
 
-        public override void SetSize(float size){}
+        public override void LeftClickRelease()
+        {
+            state_ = DrawState.SELECTED;
+            drawings_.AddLast(circle_);
+
+            // Stop drawing selection box
+            foreach (var item in selectShapes_)
+            {
+                item.Dispose();
+            }
+        }
 
         public override void Draw(RenderWindow window)
         {
@@ -45,9 +60,25 @@ namespace ExamProject.Tools
                 origin_ = position;
             }
 
+            foreach (var item in selectShapes_)
+            {
+                item.Dispose();
+            }
             circle_.Radius = position.X - origin_.X;
             circle_.Position = origin_;
-            drawings_.AddLast(circle_);
+            selectShapes_.AddLast(new CircleShape(circle_));
+        }
+
+        public override LinkedList<Shape> Render()
+        {
+            if (state_ == DrawState.SELECTED)
+            {
+                return base.Render();
+            }
+            else
+            {
+                return selectShapes_;
+            }
         }
     }
 }

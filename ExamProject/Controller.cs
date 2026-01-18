@@ -2,6 +2,8 @@
 using SFML.Graphics;
 using SFML.System;
 using SFML.Window;
+using System.Collections.Generic;
+using System.Net.Http.Headers;
 
 
 namespace ExamProject
@@ -50,9 +52,10 @@ namespace ExamProject
 
             if (Mouse.IsButtonPressed(Mouse.Button.Left))
             {
-                if(elapsedTime_ > 0.05f)
+                if(elapsedTime_ > 0.001f)
                 {
                     tool_.Draw(window);
+                    elapsedTime_ = 0f;
                 }      
             }
         }
@@ -62,17 +65,31 @@ namespace ExamProject
             var newShapes = tool_.Render();
             if (newShapes != null && newShapes.Count() > 0)
             {
-                for (LinkedListNode<Shape> node = newShapes.First; node != null; node = node.Next)
+                foreach (var item in newShapes)
                 {
-                    newShapes.Remove(node);
-                    shapes_.AddLast(node);
+                    shapes_.AddLast(item);
                 }
             }
+
             if (shapes_.Count > 0)
             {
-                for (LinkedListNode<Shape> node = shapes_.First; node != null; node = node.Next)
+                var invalidItems = new List<Shape>();
+                foreach(var item in shapes_)
                 {
-                    window.Draw(node.Value);
+                    if (item.IsInvalid)
+                    {
+                        invalidItems.Add(item);
+                    }
+                }
+
+                foreach(var invalid in invalidItems)
+                {
+                    shapes_.Remove(invalid);
+                }
+
+                foreach (var shape in shapes_)
+                {
+                    window.Draw(shape); 
                 }
             }
         }

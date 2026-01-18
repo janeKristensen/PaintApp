@@ -64,7 +64,13 @@ namespace ExamProject
 
         public override void Initialize()
         {
-            uiElements_.Add(new Button(new SelectPencil(this), (100,100), (1800,200), SFML.Graphics.Color.Cyan));
+            uiElements_.Add(new Button(new SelectPencil(this), (50,50), (1775,200), SFML.Graphics.Color.Cyan));
+            uiElements_.Add(new Button(new SelectBrush(this), (50, 50), (1775, 300), SFML.Graphics.Color.Cyan));
+            uiElements_.Add(new Button(new SelectRectTool(this), (50, 50), (1775, 400), SFML.Graphics.Color.Cyan));
+            uiElements_.Add(new Button(new SelectCircleTool(this), (50, 50), (1850, 400), SFML.Graphics.Color.Cyan));
+            uiElements_.Add(new Button(new SelectEraserCircle(this), (50, 50), (1775, 500), SFML.Graphics.Color.Cyan));
+            uiElements_.Add(new Button(new SelectEraserRect(this), (50, 50), (1850, 500), SFML.Graphics.Color.Cyan));
+            uiElements_.Add(new Button(new SelectSelectTool(this), (50, 50), (1775, 600), SFML.Graphics.Color.Cyan));
         }
 
         public override void Update(float dt, RenderWindow window) 

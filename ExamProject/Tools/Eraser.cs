@@ -26,6 +26,7 @@ namespace ExamProject.Tools
         public override void InitializeTool(float size, SFML.Graphics.Color color)
         {
             SetSize(size);
+            drawings_.Clear();
         }
 
         public override void SetSize(float size)
@@ -69,6 +70,7 @@ namespace ExamProject.Tools
         public override void InitializeTool(float size, SFML.Graphics.Color color)
         {
             SetSize(size);
+            drawings_.Clear();
         }
 
         public override void SetSize(float size)

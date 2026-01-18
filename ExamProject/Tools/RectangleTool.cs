@@ -15,9 +15,10 @@ namespace ExamProject.Tools
         private RectangleTool() { }
 
         private RectangleShape? rectangle_;
-        private Vector2f size_ = new Vector2f(0, 0);
         private Vector2f origin_ = new Vector2f(0, 0);
         private static RectangleTool instance_;
+        DrawState state_ = DrawState.SELECTING;
+        private LinkedList<Shape?> selectShapes_ = new LinkedList<Shape?>();
 
         public static Tool GetInstance()
         {
@@ -31,11 +32,26 @@ namespace ExamProject.Tools
 
         public override void InitializeTool(float size, SFML.Graphics.Color color)
         {
+            state_ = DrawState.SELECTING;
+            drawings_.Clear();
+            selectShapes_.Clear();
+            origin_ = (0, 0);
             rectangle_ = new RectangleShape();
-            rectangle_.FillColor = color;
+            rectangle_.FillColor = color;      
+            
         }
 
-        public override void SetSize(float size){}
+        public override void LeftClickRelease()
+        {
+            state_ = DrawState.SELECTED;
+            drawings_.AddLast(rectangle_);
+
+            // Stop drawing selection box
+            foreach (var item in selectShapes_)
+            {
+                item.Dispose();
+            }
+        }
 
         public override void Draw(RenderWindow window)
         {
@@ -46,10 +62,26 @@ namespace ExamProject.Tools
                 origin_ = position;
             }
 
-            Vector2f size = position - origin_;
+            var size = position - origin_;
             rectangle_.Size = size;
             rectangle_.Position = origin_;
-            drawings_.AddLast(rectangle_);   
+            foreach (var item in selectShapes_)
+            {
+                item.Dispose();
+            }
+            selectShapes_.AddLast(new RectangleShape(rectangle_));
+        }
+
+        public override LinkedList<Shape> Render()
+        {
+            if (state_ == DrawState.SELECTED)
+            {
+                return base.Render();  
+            }         
+            else
+            {
+                return selectShapes_;
+            }
         }
     }
 }

@@ -31,6 +31,7 @@ namespace ExamProject.Tools
         {
             SetSize(size);
             color_ = color;
+            drawings_.Clear();
         }
 
         public override void SetSize(float size)
